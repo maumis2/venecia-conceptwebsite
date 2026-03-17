@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venecia - Restaurante & Pizzaria em Pedersöre</title>
+    <style>
+        /* Variáveis de Cores e Reset */
+        :root {
+            --primary-color: #d32f2f; /* Vermelho escuro/tomate */
+            --secondary-color: #2c3e50; /* Azul marinho escuro */
+            --bg-color: #f9f9f9;
+            --text-color: #333333;
+            --white: #ffffff;
+            --gold: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho / Navbar */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Seção Hero (Banner Principal) */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+            margin-top: 60px; /* Compensa a navbar fixa */
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
+        }
+
+        .btn:hover {
+            background-color: #b71c1c;
+            transform: translateY(-3px);
+        }
+
+        /* Seção Sobre / Destaques */
+        .about {
+            padding: 5rem 5%;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .rating {
+            font-size: 1.4rem;
+            color: var(--gold);
+            font-weight: bold;
+            margin-top: 1.5rem;
+            background: #fff3cd;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid #ffeeba;
+        }
+
+        /* Seção Contato e Localização */
+        .contact-section {
+            background-color: var(--white);
+            padding: 5rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            background: var(--bg-color);
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .contact-info h3 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info strong {
+            color: var(--secondary-color);
+        }
+
+        .map-container {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade para Celulares */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .nav-links {
+                display: none; /* Esconde menu em telas pequenas para simplificar a LP */
+            }
+            .contact-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">Venecia</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre Nós</a></li>
+                <li><a href="#contato">Localização</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Banner Principal -->
+    <section id="inicio" class="hero">
+        <h1>Sabor Autêntico em Pedersöre</h1>
+        <p>A Pizzaria e Restaurante Venecia oferece os melhores sabores da região de Ytteresse. Comida reconfortante, ingredientes frescos e um ambiente acolhedor esperando por você e sua família.</p>
+        <a href="#contato" class="btn">Faça-nos uma Visita</a>
+    </section>
+
+    <!-- Sobre / Destaques -->
+    <section id="sobre" class="about">
+        <h2>A Melhor Pizza da Região</h2>
+        <p>Bem-vindo ao <strong>Restaurang & Pizzeria Venecia</strong>! Somos o destino número um para os amantes de boa comida na pitoresca região de Ala-Ähtävä, Finlândia.</p>
+        <p>Nos orgulhamos de servir refeições preparadas com paixão, além de contarmos com um serviço de excelência.</p>
+        <div class="rating">
+            ⭐ 4.5 / 5 - Excelente (Baseado em avaliações locais)
+        </div>
+    </section>
+
+    <!-- Localização e Contato -->
+    <section id="contato" class="contact-section">
+        <div class="contact-info">
+            <h3>Venha nos Conhecer</h3>
+            <p><strong>📍 Endereço:</strong> Ytteressevägen 176, 68810 Pedersöre, Finlândia</p>
+            <p><strong>📞 Telefone:</strong> +358 44 279 9043</p>
+            <p><strong>💶 Preço:</strong> Acessível (€)</p>
+            <br>
+            <a href="https://www.google.com/maps/place/Venecia/@63.6249817,22.9804791,87m/data=!3m1!1e3!4m18!1m9!3m8!1s0x46876a97935831b5:0x4d64e51b5c3e4d3!2sVenecia!8m2!3d63.6248638!4d22.9806548!9m1!1b1!16s%2Fg%2F11g9qbr014!3m7!1s0x46876a97935831b5:0x4d64e51b5c3e4d3!8m2!3d63.6248638!4d22.9806548!9m1!1b1!16s%2Fg%2F11g9qbr014!18m1!1e1?entry=ttu" 
+               target="_blank" class="btn" style="padding: 10px 25px; font-size: 1rem;">
+               Abrir no Google Maps
+            </a>
+        </div>
+        
+        <!-- Mapa incorporado dinamicamente com as coordenadas fornecidas -->
+        <div class="map-container">
+            <iframe 
+                src="https://maps.google.com/maps?q=Venecia,Ytteressevägen%20176,%2068810%20Pedersöre,%20Finlândia&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Restaurante & Pizzaria Venecia. Todos os direitos reservados.</p>
+        <p>Ytteressevägen 176, Pedersöre, Finlândia.</p>
+    </footer>
+
+</body>
+</html>
